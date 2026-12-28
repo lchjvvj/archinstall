@@ -62,6 +62,8 @@ include-package-data = true
     "**/*.pot",
     "**/*.json",
     "**/*.kdl",
+    "locales/fonts/*.psfu",
+    "locales/fonts/*.txt",
 ]
 
 [tool.setuptools.package-dir]
