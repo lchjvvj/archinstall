@@ -67,12 +67,21 @@ class TranslationHandler:
 			return self._active_language.console_font
 		return None
 
+	def _resolve_font(self, font_name: str) -> str:
+		"""Resolve bundled console fonts to their package path, otherwise return the name as-is."""
+		fonts_dir = self._locales_dir / 'fonts'
+		for candidate in (font_name, f'{font_name}.psfu', f'{font_name}.psfu.gz'):
+			path = fonts_dir / candidate
+			if path.is_file():
+				return str(path)
+		return font_name
+
 	def _set_font(self, font_name: str | None) -> bool:
 		"""Set the console font via setfont. Only runs on ISO. Returns True on success."""
 		if not running_from_iso():
 			return False
 
-		target = font_name or _DEFAULT_FONT
+		target = self._resolve_font(font_name or _DEFAULT_FONT)
 		try:
 			SysCommand(['setfont', target])
 			return True
